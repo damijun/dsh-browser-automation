@@ -1,0 +1,249 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "DSH 侧栏浏览器插件：一次工具调用的流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-browser-automation-flow-20261113-181544/sidebar-browser-flow.html",
+    "repository": {
+      "url": "https://github.com/damijun/dsh-browser-automation",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "7fa96a623699ffac376ae34d8a3af8e213b18a95"
+    },
+    "legend": {
+      "entries": {
+        "backend": { "label": "Host 逻辑" },
+        "frontend": { "label": "页面半区" },
+        "messagebus": { "label": "CLI 执行" },
+        "external": { "label": "外部参与者" },
+        "security": { "label": "失败与诊断" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "agent", "label": "Agent / 模型侧" },
+    { "id": "host", "label": "Host 插件 (runtime · tools · driver)" },
+    { "id": "page", "label": "DSH 页面半区 (client.js)" },
+    { "id": "cli", "label": "playwright-cli" },
+    { "id": "browser", "label": "Chromium / 侧栏页面" },
+    { "id": "fail", "label": "失败与诊断", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "intake", "label": "调用与守卫", "fromCol": 0, "toCol": 1 },
+    { "id": "attach", "label": "附着与分流", "fromCol": 2, "toCol": 3 },
+    { "id": "execute", "label": "执行与回写", "fromCol": 4, "toCol": 5, "variant": "emphasis" }
+  ],
+  "mainPath": ["call", "guard", "attach", "route", "openTab", "takeover", "reply"],
+  "nodes": [
+    {
+      "id": "call",
+      "lane": "agent",
+      "col": 0,
+      "type": "external",
+      "label": "Agent 工具调用",
+      "sublabel": "browser_* · pageId",
+      "sources": [
+        { "path": "src/tools.js", "line": 77, "end_line": 90 },
+        { "path": "src/tools.js", "line": 170, "end_line": 173 }
+      ]
+    },
+    {
+      "id": "reply",
+      "lane": "agent",
+      "col": 5,
+      "type": "backend",
+      "label": "工具结果",
+      "sublabel": "JSON 值 · 渲染文本",
+      "sources": [
+        { "path": "src/tools.js", "line": 22, "end_line": 24 },
+        { "path": "src/tools.js", "line": 39, "end_line": 43 }
+      ]
+    },
+    {
+      "id": "guard",
+      "lane": "host",
+      "col": 1,
+      "type": "backend",
+      "label": "工具入口守卫",
+      "sublabel": "会话 · 参数 · 归属",
+      "tag": "pageId 必填",
+      "sources": [
+        { "path": "src/tools.js", "line": 727, "end_line": 736 },
+        { "path": "src/runtime.js", "line": 684, "end_line": 706 }
+      ]
+    },
+    {
+      "id": "attach",
+      "lane": "host",
+      "col": 2,
+      "type": "backend",
+      "label": "附着调试端点",
+      "sublabel": "DevToolsActivePort → attach",
+      "tag": "探测失败才 attach",
+      "sources": [
+        { "path": "src/runtime.js", "line": 188, "end_line": 225 },
+        { "path": "src/driver.js", "line": 135, "end_line": 152 }
+      ]
+    },
+    {
+      "id": "route",
+      "lane": "host",
+      "col": 3,
+      "type": "backend",
+      "label": "起始方式分流",
+      "sublabel": "open · claim · 页面操作",
+      "icon": "decision",
+      "sources": [
+        { "path": "src/runtime.js", "line": 308, "end_line": 322 },
+        { "path": "src/runtime.js", "line": 466, "end_line": 470 }
+      ]
+    },
+    {
+      "id": "takeover",
+      "lane": "host",
+      "col": 5,
+      "type": "backend",
+      "label": "写入身份并登记",
+      "sublabel": "等新标签 · init script",
+      "tag": "超时回滚",
+      "sources": [
+        { "path": "src/runtime.js", "line": 322, "end_line": 360 },
+        { "path": "src/runtime.js", "line": 441, "end_line": 453 }
+      ]
+    },
+    {
+      "id": "openTab",
+      "lane": "page",
+      "col": 4,
+      "type": "frontend",
+      "label": "开侧栏标签",
+      "sublabel": "openTab · openTabIn",
+      "tag": "后台则短暂切换",
+      "sources": [
+        { "path": "client.js", "line": 1205, "end_line": 1230 },
+        { "path": "client.js", "line": 1276, "end_line": 1300 }
+      ]
+    },
+    {
+      "id": "cliRun",
+      "lane": "cli",
+      "col": 4,
+      "type": "messagebus",
+      "label": "CLI 调用",
+      "sublabel": "run-code 定位 · tab-select",
+      "sources": [
+        { "path": "src/driver.js", "line": 219, "end_line": 238 },
+        { "path": "src/driver.js", "line": 351, "end_line": 373 }
+      ]
+    },
+    {
+      "id": "daemon",
+      "lane": "cli",
+      "col": 5,
+      "type": "messagebus",
+      "label": "CLI 守护进程",
+      "sublabel": "attach 会话 · 当前标签",
+      "sources": [
+        { "path": "src/cli.js", "line": 319, "end_line": 346 },
+        { "path": "src/driver.js", "line": 160, "end_line": 176 }
+      ]
+    },
+    {
+      "id": "target",
+      "lane": "browser",
+      "col": 5,
+      "type": "external",
+      "label": "侧栏页面",
+      "sublabel": "webview · CDP 目标",
+      "sources": [
+        { "path": "client.js", "line": 1140, "end_line": 1155 }
+      ]
+    },
+    {
+      "id": "endpointHint",
+      "lane": "fail",
+      "col": 2,
+      "type": "security",
+      "label": "端点诊断",
+      "sublabel": "stale · absent · no-record",
+      "icon": "failure",
+      "sources": [
+        { "path": "src/runtime.js", "line": 236, "end_line": 281 }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "call-guard",
+      "from": "call",
+      "to": "guard",
+      "label": "工具调用",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "drop"
+    },
+    { "id": "guard-attach", "from": "guard", "to": "attach", "label": "确保附着", "variant": "default", "role": "main" },
+    { "id": "attach-route", "from": "attach", "to": "route", "label": "端点可用", "variant": "default", "role": "main" },
+    {
+      "id": "attach-hint",
+      "from": "attach",
+      "to": "endpointHint",
+      "label": "附着失败",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    { "id": "route-open", "from": "route", "to": "openTab", "label": "browser_open", "variant": "emphasis", "role": "main" },
+    { "id": "route-claim", "from": "route", "to": "takeover", "label": "browser_claim", "variant": "default", "role": "branch" },
+    { "id": "route-exec", "from": "route", "to": "cliRun", "label": "已有 pageId", "variant": "default", "role": "branch" },
+    { "id": "open-takeover", "from": "openTab", "to": "takeover", "label": "标签已建", "variant": "default", "role": "main" },
+    { "id": "takeover-reply", "from": "takeover", "to": "reply", "label": "pageId", "variant": "default", "role": "main" },
+    { "id": "exec-daemon", "from": "cliRun", "to": "daemon", "label": "会话内命令", "variant": "default", "role": "main" },
+    { "id": "daemon-target", "from": "daemon", "to": "target", "label": "CDP 指令", "variant": "default", "role": "main" },
+    {
+      "id": "target-reply",
+      "from": "target",
+      "to": "reply",
+      "label": "页面回执",
+      "variant": "dashed",
+      "role": "return",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "outside-right",
+      "labelSegment": 1
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "页面身份",
+      "items": [
+        "pageId 只写在页面自己的 window.__dshBrowserAutomation，标签索引每次调用重新解析",
+        "pageId 里的六位十六进制是所属会话的摘要，登记表丢了也认得出归属"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "两种起始方式",
+      "items": [
+        "browser_open 只能经页面半区 openTab/openTabIn 建标签，CDP 本身造不出目标",
+        "browser_claim 只认页面半区报告的可见页，不拿 Playwright 当前标签顶替",
+        "后台会话开页会短暂切换会话把侧栏挂载起来，再切回原会话"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "失败即指导",
+      "items": [
+        "附着失败按 stale / absent / no-record 给出各自的修复步骤",
+        "后台标签没变成 CLI 目标时先关闭它，再抛出可执行的错误",
+        "窗口不可见时截图直接拒绝；snapshot 与 run-code 仍可用"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "977cede4-3c24-4b48-a062-7a333a645bae",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\candidate.json",
+  "output": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\sidebar-browser-flow.html",
+  "specification": {
+    "sha256": "546da16f3cbed18f5b2b7a6da0b59e7ba944295a802f4a9fbae7bb0f729519b6",
+    "bytes": 8333
+  },
+  "artifact": {
+    "sha256": "134d52b97d5cfc890a4a7c666a14cf6d1e30ffa29dbc32ee26baa02f22e8377e",
+    "bytes": 857161
+  }
+}

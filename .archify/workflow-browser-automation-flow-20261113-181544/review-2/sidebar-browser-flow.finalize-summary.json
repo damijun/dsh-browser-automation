@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\candidate.json",
+    "sha256": "546da16f3cbed18f5b2b7a6da0b59e7ba944295a802f4a9fbae7bb0f729519b6",
+    "bytes": 8333
+  },
+  "artifact": {
+    "path": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\sidebar-browser-flow.html",
+    "sha256": "134d52b97d5cfc890a4a7c666a14cf6d1e30ffa29dbc32ee26baa02f22e8377e",
+    "bytes": 857161
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\review-2\\sidebar-browser-flow.finalize.json",
+    "summaryReceipt": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\review-2\\sidebar-browser-flow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\damijun\\Documents\\dsh-develop\\.archify\\workflow-browser-automation-flow-20261113-181544\\review-2\\sidebar-browser-flow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-13T10:19:31.894Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4251,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
